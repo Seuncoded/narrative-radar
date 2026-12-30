@@ -10,13 +10,18 @@ create table if not exists public.watchlists (
 );
 
 create table if not exists public.watchlist_items (
+  id uuid primary key default gen_random_uuid(),
   watchlist_id uuid not null references public.watchlists(id) on delete cascade,
   story_id uuid references public.stories(id) on delete cascade,
   narrative_id uuid references public.narrative_clusters(id) on delete cascade,
   created_at timestamptz not null default now(),
-  primary key (watchlist_id, story_id, narrative_id),
   check (story_id is not null or narrative_id is not null)
 );
+
+create unique index if not exists watchlist_story_unique_idx
+  on public.watchlist_items (watchlist_id, story_id) where story_id is not null;
+create unique index if not exists watchlist_narrative_unique_idx
+  on public.watchlist_items (watchlist_id, narrative_id) where narrative_id is not null;
 
 create table if not exists public.alert_preferences (
   id uuid primary key default gen_random_uuid(),
