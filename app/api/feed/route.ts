@@ -36,7 +36,7 @@ type Story = {title:string;url:string;published:string;source:string;category:st
 type FeedJob = {query:string;category:string;region:string;gl:string;ceid:string;state?:string};
 type FeedResult = {stories:Story[];ok:boolean};
 const CACHE_TTL_MS = 3 * 60 * 1000;
-const CONCURRENCY = 8;
+const CONCURRENCY = 10;
 let cache: {expiresAt:number;payload:ReturnType<typeof buildPayload>} | null = null;
 
 function clean(value:string){
@@ -52,7 +52,7 @@ async function fetchFeed(job:FeedJob):Promise<FeedResult>{
   const response=await fetch(url,{
    headers:{"User-Agent":"NarrativeRadar/1.0 (global news discovery)"},
    cache:"no-store",
-   signal:AbortSignal.timeout(9000)
+   signal:AbortSignal.timeout(6000)
   });
   if(!response.ok)return {stories:[],ok:false};
   const xml=await response.text();
