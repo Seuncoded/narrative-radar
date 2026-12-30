@@ -21,7 +21,7 @@ const regions = [
  ["Middle East","AE","AE:en","Middle East news"],
  ["Worldwide","US","US:en","world news international"]
 ];
-function clean(value:string){return value.replace(/<!\\[CDATA\\[|\\]\\]>/g,"").replace(/&amp;/g,"&").replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,"<").replace(/&gt;/g,">").trim();}
+function clean(value:string){return value.replace(/<!\[CDATA\[|\]\]>/g,"").replace(/&amp;/g,"&").replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,"<").replace(/&gt;/g,">").trim();}
 function tag(xml:string,name:string){const match=xml.match(new RegExp("<"+name+"[^>]*>([\\s\\S]*?)</"+name+">","i"));return match?clean(match[1]):"";}
 async function fetchFeed(q:string,category:string,region:string,gl:string,ceid:string){
  try{
@@ -29,7 +29,7 @@ async function fetchFeed(q:string,category:string,region:string,gl:string,ceid:s
   const response=await fetch(url,{headers:{"User-Agent":"NarrativeRadar/1.0 RSS reader"},cache:"no-store",signal:AbortSignal.timeout(10000)});
   if(!response.ok)return [];
   const xml=await response.text();
-  return [...xml.matchAll(/<item>([\\s\\S]*?)<\\/item>/gi)].slice(0,6).map(m=>{
+  return [...xml.matchAll(/<item>([\s\S]*?)<\/item>/gi)].slice(0,6).map(m=>{
    const item=m[1],title=tag(item,"title"),link=tag(item,"link"),pub=tag(item,"pubDate"),source=tag(item,"source");
    const date=pub?new Date(pub):null;
    return {title,url:link,published:date&&!Number.isNaN(date.getTime())?date.toISOString():"",source:source||"Google News",category,region,summary:"Open the original coverage to review the reporting, context and any subsequent developments."};
