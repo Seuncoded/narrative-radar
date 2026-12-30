@@ -75,50 +75,57 @@ export async function GET(request: NextRequest) {
     attempted = payload.coverage?.feedsAttempted || 0;
     successful = payload.coverage?.feedsSuccessful || 0;
 
-    for (const story of stories) {
-      if (!story.title || !story.url) continue;
-      const canonicalUrl = story.url;
-      const publishedAt = publishedDate(story.published);
-      const row = {
-        canonical_url: canonicalUrl,
-        title: story.title,
-        normalized_title: normalizeTitle(story.title),
-        summary: story.summary || null,
-        category: story.category || null,
-        region: story.region || null,
-        state: story.state || null,
-        published_at: publishedAt,
-        last_seen_at: new Date().toISOString(),
-        updated_at: new Date().toISOString(),
-      };
+    const validStories = stories.filter((story) => story.title && story.url);
+    const now = new Date().toISOString();
+    const storyRows = validStories.map((story) => ({
+      canonical_url: story.url,
+      title: story.title,
+      normalized_title: normalizeTitle(story.title),
+      summary: story.summary || null,
+      category: story.category || null,
+      region: story.region || null,
+      state: story.state || null,
+      published_at: publishedDate(story.published),
+      last_seen_at: now,
+      updated_at: now,
+    }));
 
-      const upsert = await supabaseRequest(
-        "stories?on_conflict=canonical_url",
-        { method: "POST", headers: { Prefer: "resolution=merge-duplicates,return=representation" }, body: JSON.stringify(row) },
-        supabaseUrl, serviceKey,
-      );
-      const saved = await upsert.json();
-      const storyId = saved?.[0]?.id;
-      if (!storyId) continue;
+    const savedResponse = await supabaseRequest(
+      "stories?on_conflict=canonical_url",
+      {
+        method: "POST",
+        headers: { Prefer: "resolution=merge-duplicates,return=representation" },
+        body: JSON.stringify(storyRows),
+      },
+      supabaseUrl, serviceKey,
+    );
+    const savedStories = await savedResponse.json() as Array<{ id: string; canonical_url: string }>;
+    const idByUrl = new Map(savedStories.map((story) => [story.canonical_url, story.id]));
+    const observations = validStories.flatMap((story) => {
+      const storyId = idByUrl.get(story.url);
+      if (!storyId) return [];
+      return [{
+        story_id: storyId,
+        source_url: story.url,
+        source_title: story.source || null,
+        published_at: publishedDate(story.published),
+        observed_at: now,
+        raw_payload: story,
+      }];
+    });
 
+    if (observations.length) {
       await supabaseRequest(
         "story_observations?on_conflict=story_id,source_url",
         {
           method: "POST",
           headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
-          body: JSON.stringify({
-            story_id: storyId,
-            source_url: canonicalUrl,
-            source_title: story.source || null,
-            published_at: publishedAt,
-            observed_at: new Date().toISOString(),
-            raw_payload: story,
-          }),
+          body: JSON.stringify(observations),
         },
         supabaseUrl, serviceKey,
       );
-      stored++;
     }
+    stored = observations.length;
 
     await supabaseRequest(
       "collection_runs",
