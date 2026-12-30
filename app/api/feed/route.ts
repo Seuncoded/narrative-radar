@@ -60,7 +60,7 @@ export async function GET(){
  }
  const stories=[...unique.values()]
   .sort((a,b)=>Date.parse(b.published||"")-Date.parse(a.published||""))
-  .slice(0,180)
+  .slice(0,350)
   .map(s=>({...s,published:s.published?new Date(s.published).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}):"Recently"}));
  const stateCounts=Object.fromEntries(states.map(state=>[state,stories.filter(s=>s.state===state).length]));
  return NextResponse.json({stories,updatedAt:new Date().toISOString(),source:"Google News RSS",coverage:{globalTopics:topics.length,regions:regions.length,usStates:states.length,stateCounts}});
