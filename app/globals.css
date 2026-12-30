@@ -12,3 +12,50 @@ button{font-family:inherit}.shell{min-height:100vh}.sidebar{width:258px;position
 
 .local-controls{display:flex;align-items:center;gap:10px;padding:12px 13px;margin:5px 0 12px;border:1px solid #23434a;background:linear-gradient(90deg,#10252d,#0e1b26);border-radius:7px}.local-controls label{font:500 9px 'DM Mono';letter-spacing:1px;color:#7edcc9}.local-controls select{appearance:none;background:#102b33;border:1px solid #39756f;border-radius:5px;color:#b9f2e5;padding:8px 30px 8px 10px;font:10px 'DM Sans';outline:none;cursor:pointer}.coverage-note{margin-left:auto;color:#718b95;font:9px 'DM Mono'}.story-meta{flex-wrap:wrap}
 @media(max-width:620px){.local-controls{align-items:flex-start;flex-direction:column}.coverage-note{margin:0;line-height:1.5}.local-controls select{width:100%}}
+
+
+/* Aurora redesign — electric violet, glacier blue and acid-lime accents */
+:root{--bg:#080914;--line:#25233d;--teal:#a78bfa;--lime:#c8ff6b;--amber:#ffb86b}
+body{background-color:#080914;background-image:radial-gradient(ellipse at 78% -10%,#5438a52b,transparent 38%),radial-gradient(ellipse at 15% 45%,#164b6b18,transparent 35%),linear-gradient(90deg,#a78bfa08 1px,transparent 1px),linear-gradient(#a78bfa08 1px,transparent 1px);background-size:auto,auto,44px 44px,44px 44px}
+.sidebar{background:linear-gradient(180deg,#0d0d1b 0%,#0a0b17 100%);border-right-color:#292641}
+.brand-mark{background:linear-gradient(140deg,#c5a7ff,#7760e8 58%,#45d8ce);color:#0d0b1c;box-shadow:0 8px 28px #9274ff45;border-radius:12px}
+.nav-item:hover,.nav-item.active{background:linear-gradient(90deg,#241d42,#17192c);color:#f0edff}
+.nav-item.active{box-shadow:inset 2px 0 #b59aff}
+.main-area{background:transparent}
+.topbar{background:#0b0b18dc;border-bottom-color:#25233d}
+.breadcrumb b{color:#e9e3ff}
+.page-heading{border:1px solid #43376c;background:radial-gradient(circle at 80% 45%,#4b368d55,transparent 32%),linear-gradient(118deg,#17132c,#101629 56%,#10222b);box-shadow:0 22px 70px #0005,inset 0 1px #ffffff0a}
+.page-heading:after{border-color:#c3a5ff35;box-shadow:0 0 0 35px #a78bfa0b,0 0 0 75px #a78bfa08,0 0 55px #a78bfa15}
+.eyebrow{color:#c0a8ff}
+.pulse{background:#c8ff6b;box-shadow:0 0 12px #c8ff6b88}
+.hero-kicker{display:inline-block;margin-left:12px;padding:5px 8px;border:1px solid #8d78c84d;border-radius:4px;color:#a99bd4;font:9px 'DM Mono';letter-spacing:1px;vertical-align:middle}
+.page-heading h1{font-size:clamp(34px,4vw,49px);line-height:1.12;letter-spacing:-2.2px}
+.page-heading h1 em{background:linear-gradient(90deg,#c8a9ff,#8fddff 70%,#c8ff6b);background-clip:text;-webkit-background-clip:text;color:transparent}
+.refresh-button{background:linear-gradient(135deg,#c5a8ff,#a78bfa);border-color:#c5a8ff;color:#151027;box-shadow:0 5px 20px #a78bfa25}
+.stat-card{background:linear-gradient(145deg,#141326,#101321);border-color:#292641;box-shadow:inset 0 1px #ffffff08;transition:transform .2s,border-color .2s}
+.stat-card:hover{transform:translateY(-2px);border-color:#64539a}
+.stat-label svg{color:#b6a0ff}
+.status-live{background:#c8ff6b;box-shadow:0 0 10px #c8ff6b80}
+.section-head .eyebrow{color:#b7a0ff}
+.search-wrap{background:#101120;border-color:#302c4d}
+.search-wrap:focus-within{border-color:#a78bfa;box-shadow:0 0 0 3px #a78bfa18}
+.filter{background:#111221;border-color:#2b2944;color:#9994b5}
+.filter:hover{border-color:#7d6ab7;color:#ded6ff}
+.active-filter{background:#282044;border-color:#8871d0;color:#d7c7ff}
+.local-controls{background:linear-gradient(90deg,#17142b,#111725);border-color:#393052}
+.local-controls label{color:#c3a9ff}
+.local-controls select{background:#1c1932;border-color:#65529a;color:#e4d9ff}
+.story-list{border-color:#27253e}
+.story-card{border-color:#27253e;transition:background .18s;padding-left:10px;padding-right:10px}
+.story-card:hover{background:linear-gradient(90deg,#17152a99,transparent)}
+.category-tag{color:#d5c6ff;background:#211b3b;border-color:#4b3c77}
+.story-body h3{color:#f0edff}
+.story-body a{color:#c1a8ff}
+.signal-line{background:#c8ff6b;box-shadow:0 0 9px #c8ff6b90}
+.bottom-note{border-color:#40375f;background:linear-gradient(100deg,#19162c,#111b26)}
+.bottom-note svg{color:#c8ff6b}
+.bottom-note b{color:#d5c3ff}
+footer{border-color:#282640;color:#777393}
+footer span{color:#c1a8ff}
+.avatar{background:linear-gradient(135deg,#2d2450,#172a39);color:#d2c1ff;border:1px solid #55437f}
+@media(max-width:620px){.hero-kicker{display:none}.page-heading h1{font-size:34px}}
