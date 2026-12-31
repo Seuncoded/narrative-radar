@@ -13,6 +13,7 @@ const topics = [
   ["Science & Space", "NASA space science astronomy"],
   ["Business", "business companies brands economy"],
   ["Internet Culture", "internet memes viral social media"],
+  ["Brand & Fandom", "brand campaigns fan voting popularity contests mascot rankings character merchandise collaborations limited edition pop-ups"],
   ["Sports & Gaming", "sports gaming esports"],
 ] as const;
 
@@ -35,7 +36,7 @@ const states = [
 ] as const;
 
 type Story = { title: string; url: string; published: string; source: string; category: string; region: string; state?: string; summary: string };
-type FeedJob = { query: string; category: string; region: string; gl: string; ceid: string; state?: string };
+type FeedJob = { query: string; category: string; region: string; gl: string; ceid: string; hl?: string; state?: string };
 type FeedResult = { stories: Story[]; ok: boolean };
 
 const CACHE_TTL_MS = 3 * 60 * 1000;
@@ -56,7 +57,7 @@ function tag(xml: string, name: string) {
 
 async function fetchFeed(job: FeedJob): Promise<FeedResult> {
   try {
-    const url = "https://news.google.com/rss/search?q=" + encodeURIComponent(job.query) + "&hl=en&gl=" + job.gl + "&ceid=" + job.ceid;
+    const url = "https://news.google.com/rss/search?q=" + encodeURIComponent(job.query) + "&hl=" + (job.hl || "en") + "&gl=" + job.gl + "&ceid=" + job.ceid;
     const response = await fetch(url, {
       headers: { "User-Agent": "NarrativeRadar/1.0 (global news discovery)" },
       cache: "no-store",
@@ -139,6 +140,11 @@ export async function GET() {
   const jobs: FeedJob[] = [
     ...topics.map(([category, query]) => ({ query, category, region: "Worldwide", gl: "US", ceid: "US:en" })),
     ...regions.map(([region, gl, ceid, query]) => ({ query, category: "Global events", region, gl, ceid })),
+    { query: "site:catmocha.jp/information/ OR site:catmocha.jp/news", category: "Brand & Fandom", region: "Japan", gl: "JP", ceid: "JP:ja", hl: "ja" },
+    { query: "site:prtimes.jp (人気投票 OR 総選挙 OR コラボ OR 限定グッズ OR キャラクター)", category: "Brand & Fandom", region: "Japan", gl: "JP", ceid: "JP:ja", hl: "ja" },
+    { query: "site:atpress.ne.jp (人気投票 OR コラボ OR 限定商品 OR キャラクター)", category: "Brand & Fandom", region: "Japan", gl: "JP", ceid: "JP:ja", hl: "ja" },
+    { query: "site:prwire.jp (人気投票 OR 総選挙 OR コラボ OR 限定グッズ)", category: "Brand & Fandom", region: "Japan", gl: "JP", ceid: "JP:ja", hl: "ja" },
+    { query: "brand official news fan vote mascot ranking merchandise collaboration pop-up campaign", category: "Brand & Fandom", region: "Worldwide", gl: "US", ceid: "US:en" },
     ...states.map((state) => ({
       query: '"' + state + '" local news OR ' + state + ' community news',
       category: "US Local", region: "United States", gl: "US", ceid: "US:en", state,
